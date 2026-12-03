@@ -1,0 +1,1874 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#110909">
+<title>Target Rush 3.0 - Red Edition</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --red: #f04444;
+    --bright: #ff6464;
+    --dark: #110909;
+    --panel: #211414;
+    --border: #542727;
+    --text: #ffffff;
+    --muted: #b99b9b;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at top, #401515 0%, #190b0b 48%, #0b0707 100%);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+    user-select: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px 14px 35px;
+    animation: screenIn .3s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MAIN MENU */
+
+.logo {
+    margin: 23px 0 5px;
+    font-size: clamp(32px, 8vw, 48px);
+    font-weight: 1000;
+    letter-spacing: 2px;
+    color: var(--bright);
+    text-shadow: 0 0 25px #ff343466;
+}
+
+.version {
+    color: #a98787;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.menu-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 15px 0 25px;
+}
+
+.menu-container {
+    max-width: 480px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: left;
+    color: #ff8585;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin: 22px 0 12px;
+}
+
+.mode-card {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: linear-gradient(120deg, #301717, #1c1010);
+    color: white;
+    transition: .2s;
+}
+
+.mode-card:active {
+    background: #4a1d1d;
+    border-color: var(--red);
+}
+
+.mode-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    background: #4b1919;
+    border-radius: 13px;
+    margin-right: 14px;
+}
+
+.mode-info {
+    flex: 1;
+}
+
+.mode-info strong {
+    font-size: 16px;
+}
+
+.mode-info p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.mode-arrow {
+    font-size: 22px;
+    color: var(--bright);
+}
+
+.menu-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.secondary-button {
+    border: 1px solid #713333;
+    border-radius: 12px;
+    padding: 13px 8px;
+    background: #291515;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.primary-button {
+    background: linear-gradient(135deg, #ff6565, #c51d1d);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 24px;
+    font-weight: 900;
+    font-size: 15px;
+    box-shadow: 0 5px 20px #d52a2a33;
+}
+
+.menu-footer {
+    color: #725555;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+/* GAME SCREEN */
+
+.game-top {
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.game-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.game-heading h2 {
+    font-size: 19px;
+    color: var(--bright);
+    margin: 0;
+}
+
+.small-button {
+    background: #321616;
+    border: 1px solid #713333;
+    color: white;
+    border-radius: 9px;
+    padding: 9px 13px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hud {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.hud-card {
+    padding: 10px 4px;
+    background: #251414;
+    border: 1px solid #542727;
+    border-radius: 11px;
+}
+
+.hud-card small {
+    display: block;
+    font-size: 10px;
+    color: #b99b9b;
+    margin-bottom: 5px;
+}
+
+.hud-card strong {
+    font-size: 21px;
+    color: #ff6969;
+}
+
+#timer {
+    color: white;
+}
+
+#combo {
+    color: #ffaaaa;
+}
+
+#lives {
+    color: #ff6969;
+    letter-spacing: 2px;
+    font-size: 17px;
+}
+
+#timerBar {
+    height: 7px;
+    background: #351818;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 8px 0 13px;
+}
+
+#timerFill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #d32222, #ff7676);
+    transition: width .05s linear;
+    border-radius: 20px;
+}
+
+#board {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    height: min(55vh, 440px);
+    min-height: 280px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 2px solid #713333;
+    border-radius: 17px;
+    background:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px),
+        radial-gradient(circle, #301818, #170c0c);
+    background-size: 25px 25px;
+    box-shadow: 0 0 35px #0008;
+    touch-action: manipulation;
+}
+
+#target {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #e62f3c;
+    border: 5px solid white;
+    box-shadow: 0 0 25px #ff3030aa;
+    display: none;
+    touch-action: manipulation;
+    z-index: 2;
+}
+
+#target::before {
+    content: "";
+    position: absolute;
+    inset: 18%;
+    border: 4px solid white;
+    border-radius: 50%;
+}
+
+#target::after {
+    content: "";
+    position: absolute;
+    width: 24%;
+    height: 24%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 50%;
+}
+
+#target.hit {
+    animation: targetHit .17s ease-out;
+}
+
+@keyframes targetHit {
+    50% {
+        transform: translate(-50%, -50%) scale(1.25);
+        filter: brightness(1.8);
+    }
+}
+
+#target.spawn {
+    animation: targetSpawn .2s ease-out;
+}
+
+@keyframes targetSpawn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.2);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+#message {
+    min-height: 23px;
+    color: #ffaaaa;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 13px 0 5px;
+}
+
+#gameModeLabel {
+    color: #a98787;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* GAME OVER */
+
+.result-card {
+    max-width: 380px;
+    margin: 60px auto 0;
+    padding: 28px 20px;
+    border: 1px solid #713333;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #351919, #1a0d0d);
+    box-shadow: 0 0 35px #0008;
+    animation: screenIn .4s ease;
+}
+
+.result-card h2 {
+    color: #ff6969;
+    font-size: 30px;
+    margin: 0 0 12px;
+}
+
+.result-score {
+    font-size: 55px;
+    font-weight: 1000;
+    color: white;
+    margin: 20px 0 5px;
+}
+
+.result-caption {
+    color: #b99b9b;
+    font-size: 12px;
+}
+
+.result-details {
+    display: flex;
+    justify-content: space-around;
+    margin: 23px 0;
+    padding: 14px 0;
+    border-top: 1px solid #663030;
+    border-bottom: 1px solid #663030;
+}
+
+.result-details strong {
+    display: block;
+    font-size: 20px;
+    color: #ff7777;
+}
+
+.result-details small {
+    color: #b99b9b;
+    font-size: 10px;
+}
+
+.result-buttons {
+    display: grid;
+    gap: 10px;
+}
+
+/* STATS AND ACHIEVEMENTS */
+
+.content-panel {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 18px;
+    background: #211313;
+    border: 1px solid #542727;
+    border-radius: 16px;
+    text-align: left;
+}
+
+.content-panel h3 {
+    color: #ff7777;
+    margin-top: 0;
+}
+
+.stat-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 2px;
+    border-bottom: 1px solid #432020;
+    color: #d9c4c4;
+    font-size: 13px;
+}
+
+.stat-line strong {
+    color: white;
+}
+
+.achievement {
+    display: flex;
+    align-items: center;
+    padding: 13px 10px;
+    margin: 8px 0;
+    border-radius: 12px;
+    background: #291818;
+    border: 1px solid #4d2929;
+    gap: 12px;
+}
+
+.achievement.locked {
+    opacity: .48;
+    filter: grayscale(1);
+}
+
+.achievement-icon {
+    font-size: 28px;
+}
+
+.achievement-info {
+    flex: 1;
+}
+
+.achievement-info strong {
+    font-size: 13px;
+}
+
+.achievement-info p {
+    margin: 4px 0 0;
+    color: #b99b9b;
+    font-size: 11px;
+}
+
+.achievement-status {
+    color: #ff7777;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* SETTINGS */
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 2px;
+    border-bottom: 1px solid #432020;
+}
+
+.setting-row span {
+    font-size: 14px;
+}
+
+.toggle {
+    background: #482222;
+    color: white;
+    border: 1px solid #713333;
+    padding: 8px 15px;
+    border-radius: 9px;
+    font-weight: bold;
+    min-width: 65px;
+}
+
+.toggle.on {
+    background: #a52d2d;
+}
+
+/* TOAST AND EFFECTS */
+
+#toast {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translate(-50%, -120px);
+    background: #451a1a;
+    border: 1px solid #ff6969;
+    border-radius: 12px;
+    padding: 13px 20px;
+    color: white;
+    z-index: 20;
+    width: max-content;
+    max-width: 90%;
+    font-weight: bold;
+    font-size: 13px;
+    box-shadow: 0 5px 25px #0008;
+    transition: transform .3s ease;
+}
+
+#toast.show {
+    transform: translate(-50%, 0);
+}
+
+.particle {
+    position: absolute;
+    pointer-events: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff6b6b;
+    z-index: 4;
+    animation: particleFly .5s ease-out forwards;
+}
+
+@keyframes particleFly {
+    to {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(.1);
+    }
+}
+
+.shake {
+    animation: shake .25s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.bottom-note {
+    margin: 25px 0 0;
+    color: #745555;
+    font-size: 10px;
+}
+
+@media (max-height: 650px) {
+    .screen {
+        padding-top: 8px;
+    }
+
+    .logo {
+        margin-top: 8px;
+        font-size: 30px;
+    }
+
+    #board {
+        height: 45vh;
+        min-height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="toast"></div>
+
+<!-- MAIN MENU -->
+<section id="menuScreen" class="screen active">
+
+    <div class="logo">TARGET RUSH</div>
+    <div class="version">VERSION 3.0 • RED EDITION</div>
+
+    <p class="menu-description">
+        Reflekslerini test et. Hedefleri yakala.
+    </p>
+
+    <div class="menu-container">
+
+        <div class="section-title">OYUN MODLARI</div>
+
+        <button class="mode-card" onclick="startGame('classic')">
+            <div class="mode-icon">🎯</div>
+            <div class="mode-info">
+                <strong>CLASSIC</strong>
+                <p>Sonsuz skor yarışı. Kendi rekorunu kır!</p>
+            </div>
+            <div class="mode-arrow">›</div>
+        </button>
+
+        <button class="mode-card" onclick="startGame('survival')">
+            <div class="mode-icon">❤️</div>
+            <div class="mode-info">
+                <strong>SURVIVAL</strong>
+                <p>3 canın var. Hedefleri kaçırmamaya çalış!</p>
+            </div>
+            <div class="mode-arrow">›</div>
+        </button>
+
+        <button class="mode-card" onclick="startGame('time')">
+            <div class="mode-icon">⏱️</div>
+            <div class="mode-info">
+                <strong>TIME ATTACK</strong>
+                <p>60 saniyede en yüksek skoru yap!</p>
+            </div>
+            <div class="mode-arrow">›</div>
+        </button>
+
+        <button class="mode-card" onclick="startGame('zen')">
+            <div class="mode-icon">🌙</div>
+            <div class="mode-info">
+                <strong>ZEN</strong>
+                <p>Daha uzun süreli hedeflerle rahatça oyna.</p>
+            </div>
+            <div class="mode-arrow">›</div>
+        </button>
+
+        <div class="menu-buttons">
+            <button class="secondary-button" onclick="showScreen('statsScreen')">
+                📊 İSTATİSTİKLER
+            </button>
+            <button class="secondary-button" onclick="showScreen('achievementsScreen')">
+                🏆 BAŞARIMLAR
+            </button>
+            <button class="secondary-button" onclick="showScreen('settingsScreen')">
+                ⚙️ AYARLAR
+            </button>
+            <button class="secondary-button" onclick="resetStatsConfirm()">
+                ↻ VERİLER
+            </button>
+        </div>
+    </div>
+
+    <div class="menu-footer">
+        TARGET RUSH 3.0 • OFFLINE ARCADE
+    </div>
+</section>
+
+<!-- GAME -->
+<section id="gameScreen" class="screen">
+
+    <div class="game-top">
+
+        <div class="game-heading">
+            <button class="small-button" onclick="pauseGame()">Ⅱ DURAKLAT</button>
+            <h2>TARGET RUSH</h2>
+            <button class="small-button" onclick="goMenu()">MENÜ</button>
+        </div>
+
+        <div id="gameModeLabel">CLASSIC MODE</div>
+
+        <div class="hud">
+            <div class="hud-card">
+                <small>SKOR</small>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="hud-card">
+                <small>COMBO</small>
+                <strong id="combo">x0</strong>
+            </div>
+
+            <div class="hud-card">
+                <small id="thirdLabel">SÜRE</small>
+                <strong id="thirdValue">3.00</strong>
+            </div>
+        </div>
+
+        <div id="timerBar">
+            <div id="timerFill"></div>
+        </div>
+
+        <div id="board">
+            <div id="target"></div>
+        </div>
+
+        <p id="message">Hedefi yakala!</p>
+
+        <div id="lives"></div>
+
+    </div>
+</section>
+
+<!-- GAME OVER -->
+<section id="resultScreen" class="screen">
+
+    <div class="result-card">
+        <h2 id="resultTitle">OYUN BİTTİ!</h2>
+
+        <div class="result-caption">TOPLAM SKOR</div>
+        <div id="finalScore" class="result-score">0</div>
+
+        <div class="result-details">
+            <div>
+                <strong id="finalCombo">0</strong>
+                <small>MAX COMBO</small>
+            </div>
+            <div>
+                <strong id="finalHits">0</strong>
+                <small>İSABET</small>
+            </div>
+            <div>
+                <strong id="finalAccuracy">0%</strong>
+                <small>DOĞRULUK</small>
+            </div>
+        </div>
+
+        <p id="newRecordMessage" style="color:#ff7777;font-weight:bold;"></p>
+
+        <div class="result-buttons">
+            <button class="primary-button" onclick="restartGame()">
+                TEKRAR OYNA
+            </button>
+
+            <button class="secondary-button" onclick="goMenu()">
+                ANA MENÜ
+            </button>
+        </div>
+    </div>
+
+</section>
+
+<!-- STATS -->
+<section id="statsScreen" class="screen">
+
+    <div class="logo" style="font-size:30px;">İSTATİSTİKLER</div>
+
+    <div class="content-panel">
+        <h3>GENEL İSTATİSTİKLER</h3>
+
+        <div class="stat-line">
+            <span>Oynanan oyun</span>
+            <strong id="statGames">0</strong>
+        </div>
+
+        <div class="stat-line">
+            <span>Toplam isabet</span>
+            <strong id="statHits">0</strong>
+        </div>
+
+        <div class="stat-line">
+            <span>Toplam kaçırma</span>
+            <strong id="statMisses">0</strong>
+        </div>
+
+        <div class="stat-line">
+            <span>Toplam puan</span>
+            <strong id="statScore">0</strong>
+        </div>
+
+        <div class="stat-line">
+            <span>En yüksek combo</span>
+            <strong id="statCombo">0</strong>
+        </div>
+
+        <div class="stat-line">
+            <span>Toplam oyun süresi</span>
+            <strong id="statTime">0 dk</strong>
+        </div>
+    </div>
+
+    <div class="content-panel">
+        <h3>MOD REKORLARI</h3>
+
+        <div class="stat-line">
+            <span>Classic</span>
+            <strong id="bestClassic">0</strong>
+        </div>
+
+        <div class="stat-line">
+            <span>Survival</span>
+            <strong id="bestSurvival">0</strong>
+        </div>
+
+        <div class="stat-line">
+            <span>Time Attack</span>
+            <strong id="bestTime">0</strong>
+        </div>
+
+        <div class="stat-line">
+            <span>Zen</span>
+            <strong id="bestZen">0</strong>
+        </div>
+    </div>
+
+    <button class="secondary-button" onclick="showScreen('menuScreen')">
+        ← ANA MENÜ
+    </button>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievementsScreen" class="screen">
+
+    <div class="logo" style="font-size:30px;">BAŞARIMLAR</div>
+
+    <p class="menu-description">
+        Başarımları açmak için oynamaya devam et!
+    </p>
+
+    <div id="achievementList" class="menu-container"></div>
+
+    <button class="secondary-button" onclick="showScreen('menuScreen')">
+        ← ANA MENÜ
+    </button>
+</section>
+
+<!-- SETTINGS -->
+<section id="settingsScreen" class="screen">
+
+    <div class="logo" style="font-size:30px;">AYARLAR</div>
+
+    <div class="content-panel">
+
+        <h3>OYUN AYARLARI</h3>
+
+        <div class="setting-row">
+            <span>Ses efektleri</span>
+            <button id="soundToggle" class="toggle" onclick="toggleSetting('sound')">AÇIK</button>
+        </div>
+
+        <div class="setting-row">
+            <span>Titreşim</span>
+            <button id="vibrationToggle" class="toggle" onclick="toggleSetting('vibration')">AÇIK</button>
+        </div>
+
+        <div class="setting-row">
+            <span>Animasyonlar</span>
+            <button id="animationToggle" class="toggle" onclick="toggleSetting('animation')">AÇIK</button>
+        </div>
+
+    </div>
+
+    <p class="menu-description">
+        Ayarlar otomatik olarak kaydedilir.
+    </p>
+
+    <button class="secondary-button" onclick="showScreen('menuScreen')">
+        ← ANA MENÜ
+    </button>
+</section>
+
+<!-- PAUSE -->
+<section id="pauseScreen" class="screen">
+
+    <div class="result-card">
+        <h2>DURAKLATILDI</h2>
+        <p>Biraz dinlenebilirsin!</p>
+
+        <div class="result-buttons">
+            <button class="primary-button" onclick="resumeGame()">
+                DEVAM ET
+            </button>
+
+            <button class="secondary-button" onclick="goMenu()">
+                ANA MENÜ
+            </button>
+        </div>
+    </div>
+
+</section>
+
+<script>
+"use strict";
+
+/* =================================
+   DATA AND STORAGE
+================================= */
+
+const STORAGE_KEY = "targetRushV3Data";
+
+const defaultData = {
+    settings: {
+        sound: true,
+        vibration: true,
+        animation: true
+    },
+
+    stats: {
+        games: 0,
+        hits: 0,
+        misses: 0,
+        totalScore: 0,
+        maxCombo: 0,
+        playSeconds: 0
+    },
+
+    records: {
+        classic: 0,
+        survival: 0,
+        time: 0,
+        zen: 0
+    },
+
+    achievements: []
+};
+
+let data = loadData();
+
+function loadData() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+        if (!saved) return structuredClone(defaultData);
+
+        return {
+            settings: {...defaultData.settings, ...(saved.settings || {})},
+            stats: {...defaultData.stats, ...(saved.stats || {})},
+            records: {...defaultData.records, ...(saved.records || {})},
+            achievements: Array.isArray(saved.achievements)
+                ? saved.achievements : []
+        };
+    } catch (e) {
+        return JSON.parse(JSON.stringify(defaultData));
+    }
+}
+
+function saveData() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {
+        console.warn("Veriler kaydedilemedi.", e);
+    }
+}
+
+/* =================================
+   ACHIEVEMENTS
+================================= */
+
+const achievements = [
+    {
+        id: "first",
+        icon: "🎯",
+        name: "İlk İsabet",
+        description: "İlk hedefini vur.",
+        test: s => s.hits >= 1
+    },
+    {
+        id: "hits100",
+        icon: "💯",
+        name: "Keskin Nişancı",
+        description: "100 hedef vur.",
+        test: s => s.hits >= 100
+    },
+    {
+        id: "hits500",
+        icon: "🔥",
+        name: "Usta Nişancı",
+        description: "500 hedef vur.",
+        test: s => s.hits >= 500
+    },
+    {
+        id: "hits1000",
+        icon: "🏆",
+        name: "Efsane",
+        description: "1000 hedef vur.",        test: s => s.hits >= 1000
+    },
+    {
+        id: "score100",
+        icon: "⭐",
+        name: "Yüzlük",
+        description: "Bir oyunda 100 puana ulaş.",
+        test: s => s.bestScore >= 100
+    },
+    {
+        id: "score500",
+        icon: "🌟",
+        name: "Beş Yüz",
+        description: "Bir oyunda 500 puana ulaş.",
+        test: s => s.bestScore >= 500
+    },
+    {
+        id: "score1000",
+        icon: "👑",
+        name: "Binlik",
+        description: "Bir oyunda 1000 puana ulaş.",
+        test: s => s.bestScore >= 1000
+    },
+    {
+        id: "combo10",
+        icon: "⚡",
+        name: "Kombo Başlangıcı",
+        description: "10 combo yap.",
+        test: s => s.maxCombo >= 10
+    },
+    {
+        id: "combo50",
+        icon: "💥",
+        name: "Kombo Ustası",
+        description: "50 combo yap.",
+        test: s => s.maxCombo >= 50
+    },
+    {
+        id: "games10",
+        icon: "🎮",
+        name: "Alışkanlık",
+        description: "10 oyun tamamla.",
+        test: s => s.games >= 10
+    },
+    {
+        id: "survival",
+        icon: "❤️",
+        name: "Hayatta Kalan",
+        description: "Survival modunda oyun bitir.",
+        test: s => s.survivalPlayed
+    },
+    {
+        id: "time",
+        icon: "⏱️",
+        name: "Zaman Avcısı",
+        description: "Time Attack modunda oyun bitir.",
+        test: s => s.timePlayed
+    },
+    {
+        id: "allModes",
+        icon: "🌈",
+        name: "Her Modun Ustası",
+        description: "Dört oyun modunun hepsini oyna.",
+        test: s => s.allModes
+    }
+];
+
+let sessionFlags = {
+    survivalPlayed: false,
+    timePlayed: false,
+    allModes: false
+};
+
+/* =================================
+   GLOBAL GAME STATE
+================================= */
+
+const modes = {
+    classic: {
+        name: "CLASSIC",
+        duration: 3000,
+        timed: false,
+        lives: 0
+    },
+
+    survival: {
+        name: "SURVIVAL",
+        duration: 3000,
+        timed: false,
+        lives: 3
+    },
+
+    time: {
+        name: "TIME ATTACK",
+        duration: 3000,
+        timed: true,
+        totalTime: 60000
+    },
+
+    zen: {
+        name: "ZEN",
+        duration: 6000,
+        timed: false,
+        lives: 0
+    }
+};
+
+let currentMode = "classic";
+
+let score = 0;
+let combo = 0;
+let maxCombo = 0;
+let hits = 0;
+let misses = 0;
+let lives = 3;
+
+let active = false;
+let paused = false;
+let gameEnded = false;
+
+let targetStart = 0;
+let targetDeadline = 0;
+let gameStart = 0;
+let timeAttackDeadline = 0;
+let pausedAt = 0;
+let animationFrame = null;
+let lastFrame = 0;
+let gameElapsedBeforePause = 0;
+let bestScoreThisGame = 0;
+
+let audioContext = null;
+let toastTimer = null;
+
+/* =================================
+   ELEMENTS
+================================= */
+
+const $ = id => document.getElementById(id);
+
+const board = $("board");
+const target = $("target");
+
+/* =================================
+   SCREEN MANAGEMENT
+================================= */
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    $(id).classList.add("active");
+
+    if (id === "statsScreen") renderStats();
+    if (id === "achievementsScreen") renderAchievements();
+    if (id === "settingsScreen") renderSettings();
+}
+
+function goMenu() {
+    active = false;
+    paused = false;
+    gameEnded = true;
+
+    cancelAnimationFrame(animationFrame);
+
+    target.style.display = "none";
+    showScreen("menuScreen");
+}
+
+/* =================================
+   AUDIO AND VIBRATION
+================================= */
+
+function playSound(frequency, duration, type = "sine") {
+    if (!data.settings.sound) return;
+
+    try {
+        audioContext = audioContext ||
+            new (window.AudioContext || window.webkitAudioContext)();
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = type;
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(.10, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            .001,
+            audioContext.currentTime + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + duration);
+    } catch (e) {}
+}
+
+function vibrate(pattern = 25) {
+    if (!data.settings.vibration) return;
+
+    try {
+        if (navigator.vibrate) {
+            navigator.vibrate(pattern);
+        }
+    } catch (e) {}
+}
+
+/* =================================
+   TOAST
+================================= */
+
+function toast(message) {
+    const element = $("toast");
+
+    element.textContent = message;
+    element.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        element.classList.remove("show");
+    }, 2200);
+}
+
+/* =================================
+   SETTINGS
+================================= */
+
+function toggleSetting(key) {
+    data.settings[key] = !data.settings[key];
+
+    saveData();
+    renderSettings();
+
+    if (key === "vibration" && data.settings.vibration) {
+        vibrate(40);
+    }
+}
+
+function renderSettings() {
+    const map = {
+        sound: "soundToggle",
+        vibration: "vibrationToggle",
+        animation: "animationToggle"
+    };
+
+    for (const key in map) {
+        const button = $(map[key]);
+        const enabled = data.settings[key];
+
+        button.textContent = enabled ? "AÇIK" : "KAPALI";
+        button.classList.toggle("on", enabled);
+    }
+}
+
+/* =================================
+   START GAME
+================================= */
+
+function startGame(mode) {
+    if (!modes[mode]) return;
+
+    currentMode = mode;
+
+    score = 0;
+    combo = 0;
+    maxCombo = 0;
+    hits = 0;
+    misses = 0;
+
+    lives = modes[mode].lives || 0;
+
+    active = true;
+    paused = false;
+    gameEnded = false;
+
+    bestScoreThisGame = 0;
+
+    const now = performance.now();
+
+    gameStart = now;
+    gameElapsedBeforePause = 0;
+    targetStart = now;
+
+    timeAttackDeadline = now + 60000;
+
+    $("gameModeLabel").textContent =
+        modes[mode].name + " MODE";
+
+    $("score").textContent = "0";
+    $("combo").textContent = "x0";
+
+    $("thirdLabel").textContent =
+        mode === "time" ? "KALAN SÜRE" :
+        mode === "survival" ? "CAN" : "HEDEF";
+
+    $("message").textContent = "Hedefi yakala!";
+
+    updateLives();
+    updateHUD();
+
+    showScreen("gameScreen");
+
+    target.style.display = "block";
+
+    spawnTarget();
+
+    playSound(550, .12);
+
+    cancelAnimationFrame(animationFrame);
+    animationFrame = requestAnimationFrame(gameLoop);
+}
+
+/* =================================
+   TARGET
+================================= */
+
+function getTargetSize() {
+    const reduction = Math.min(score * .65, 37);
+
+    return Math.max(38, 75 - reduction);
+}
+
+function getTargetDuration() {
+    let base = modes[currentMode].duration;
+
+    if (currentMode !== "zen") {
+        base = Math.max(1100, base - score * 9);
+    }
+
+    return base;
+}
+
+function spawnTarget() {
+    if (!active) return;
+
+    const size = getTargetSize();
+    const half = size / 2;
+
+    const maxX = board.clientWidth - size;
+    const maxY = board.clientHeight - size;
+
+    const x = half + Math.random() * Math.max(0, maxX);
+    const y = half + Math.random() * Math.max(0, maxY);
+
+    target.style.width = size + "px";
+    target.style.height = size + "px";
+
+    target.style.left = x + "px";
+    target.style.top = y + "px";
+
+    target.style.display = "block";
+
+    if (data.settings.animation) {
+        target.classList.remove("spawn");
+        void target.offsetWidth;
+        target.classList.add("spawn");
+    }
+
+    targetStart = performance.now();
+    targetDeadline = targetStart + getTargetDuration();
+}
+
+/* =================================
+   PARTICLES
+================================= */
+
+function particles(x, y) {
+    if (!data.settings.animation) return;
+
+    for (let i = 0; i < 8; i++) {
+        const particle = document.createElement("div");
+
+        particle.className = "particle";
+        particle.style.left = x + "px";
+        particle.style.top = y + "px";
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 25 + Math.random() * 45;
+
+        particle.style.setProperty(
+            "--dx",
+            Math.cos(angle) * distance + "px"
+        );
+
+        particle.style.setProperty(
+            "--dy",
+            Math.sin(angle) * distance + "px"
+        );
+
+        board.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 550);
+    }
+}
+
+/* =================================
+   COMBO
+================================= */
+
+function getMultiplier() {
+    if (combo >= 25) return 5;
+    if (combo >= 10) return 3;
+    if (combo >= 5) return 2;
+
+    return 1;
+}
+
+/* =================================
+   TARGET HIT
+================================= */
+
+function hitTarget(event) {
+    if (event) event.preventDefault();
+
+    if (!active || paused || gameEnded) return;
+
+    const now = performance.now();
+
+    if (now >= targetDeadline) return;
+
+    const rect = target.getBoundingClientRect();
+    const boardRect = board.getBoundingClientRect();
+
+    const x = rect.left - boardRect.left + rect.width / 2;
+    const y = rect.top - boardRect.top + rect.height / 2;
+
+    particles(x, y);
+
+    hits++;
+    combo++;
+
+    maxCombo = Math.max(maxCombo, combo);
+
+    const multiplier = getMultiplier();
+    const points = multiplier;
+
+    score += points;
+
+    bestScoreThisGame = Math.max(bestScoreThisGame, score);
+
+    $("message").textContent =
+        "+" + points + " PUAN! COMBO x" + combo;
+
+    if (combo === 5 || combo === 10 || combo === 25) {
+        toast("COMBO ÇARPANI x" + multiplier + "!");
+        playSound(900, .18, "triangle");
+        vibrate([35, 35, 35]);
+    } else {
+        playSound(500 + Math.min(combo * 20, 500), .07);
+        vibrate(20);
+    }
+
+    target.classList.remove("hit");
+    void target.offsetWidth;
+    target.classList.add("hit");
+
+    updateHUD();
+
+    checkAchievements();
+
+    spawnTarget();
+}
+
+/* =================================
+   MISSED TARGET
+================================= */
+
+function missTarget() {
+    if (!active) return;
+
+    misses++;
+
+    combo = 0;
+
+    if (currentMode === "survival") {
+        lives--;
+
+        updateLives();
+
+        $("message").textContent = "HEDEF KAÇTI! BİR CAN GİTTİ!";
+
+        playSound(160, .18, "triangle");
+        vibrate([70, 40, 70]);
+
+        board.classList.remove("shake");
+        void board.offsetWidth;
+        board.classList.add("shake");
+
+        if (lives <= 0) {
+            endGame("CANLARIN BİTTİ!");
+            return;
+        }
+
+    } else {
+        $("message").textContent = "KAÇIRDI! COMBO SIFIRLANDI.";
+
+        playSound(190, .12, "triangle");
+    }
+
+    updateHUD();
+    spawnTarget();
+}
+
+/* =================================
+   HUD
+================================= */
+
+function updateHUD() {
+    $("score").textContent = score;
+    $("combo").textContent = "x" + combo;
+
+    if (currentMode === "survival") {
+        $("thirdValue").textContent = lives;
+    }
+}
+
+function updateLives() {
+    if (currentMode === "survival") {
+        $("lives").textContent = "❤️".repeat(Math.max(0, lives));
+    } else {
+        $("lives").textContent = "";
+    }
+}
+
+/* =================================
+   GAME LOOP
+================================= */
+
+function gameLoop(now) {
+    if (!active || paused || gameEnded) return;
+
+    if (!now) now = performance.now();
+
+    const targetDuration = getTargetDuration();
+    const targetElapsed = now - targetStart;
+    const targetRemaining = Math.max(0, targetDeadline - now);
+
+    const progress = Math.min(1, targetElapsed / targetDuration);
+
+    const size = getTargetSize() * (1 - progress * .80);
+
+    target.style.width = Math.max(10, size) + "px";
+    target.style.height = Math.max(10, size) + "px";
+
+    $("timerFill").style.width =
+        (targetRemaining / targetDuration * 100) + "%";
+
+    if (currentMode === "time") {
+        const totalRemaining = Math.max(0, timeAttackDeadline - now);
+
+        $("thirdValue").textContent =
+            (totalRemaining / 1000).toFixed(1);
+
+        if (totalRemaining <= 0) {
+            endGame("SÜRE BİTTİ!");
+            return;
+        }
+
+        $("timerFill").style.background =
+            totalRemaining <= 10000
+                ? "#ff3333"
+                : "linear-gradient(90deg,#d32222,#ff7676)";
+    } else {
+        $("thirdValue").textContent =
+            (targetRemaining / 1000).toFixed(2);
+
+        $("timerFill").style.background =
+            targetRemaining <= 800
+                ? "#ff3333"
+                : "linear-gradient(90deg,#d32222,#ff7676)";
+    }
+
+    if (targetRemaining <= 0) {
+        missTarget();
+    }
+
+    animationFrame = requestAnimationFrame(gameLoop);
+}
+
+/* =================================
+   PAUSE / RESUME
+================================= */
+
+function pauseGame() {
+    if (!active || paused) return;
+
+    paused = true;
+    pausedAt = performance.now();
+
+    cancelAnimationFrame(animationFrame);
+
+    showScreen("pauseScreen");
+}
+
+function resumeGame() {
+    if (!paused || gameEnded) return;
+
+    const now = performance.now();
+    const pauseDuration = now - pausedAt;
+
+    targetStart += pauseDuration;
+    targetDeadline += pauseDuration;
+
+    if (currentMode === "time") {
+        timeAttackDeadline += pauseDuration;
+    }
+
+    gameStart += pauseDuration;
+
+    paused = false;
+    active = true;
+
+    showScreen("gameScreen");
+
+    animationFrame = requestAnimationFrame(gameLoop);
+}
+
+/* =================================
+   END GAME
+================================= */
+
+function endGame(reason) {
+    if (gameEnded) return;
+
+    active = false;
+    paused = false;
+    gameEnded = true;
+
+    cancelAnimationFrame(animationFrame);
+
+    target.style.display = "none";
+
+    const duration = Math.max(
+        0,
+        (performance.now() - gameStart) / 1000
+    );
+
+    data.stats.games++;
+    data.stats.hits += hits;
+    data.stats.misses += misses;
+    data.stats.totalScore += score;
+    data.stats.maxCombo = Math.max(data.stats.maxCombo, maxCombo);
+    data.stats.playSeconds += duration;
+
+    const previousRecord = data.records[currentMode];
+
+    const newRecord = score > previousRecord;
+
+    if (newRecord) {
+        data.records[currentMode] = score;
+    }
+
+    checkAchievements();
+
+    saveData();
+
+    $("resultTitle").textContent = reason;
+    $("finalScore").textContent = score;
+    $("finalCombo").textContent = maxCombo;
+    $("finalHits").textContent = hits;
+
+    const attempts = hits + misses;
+
+    $("finalAccuracy").textContent =
+        attempts > 0
+            ? Math.round(hits / attempts * 100) + "%"
+            : "0%";
+
+    $("newRecordMessage").textContent =
+        newRecord ? "🏆 YENİ REKOR!" : "";
+
+    showScreen("resultScreen");
+
+    if (newRecord) {
+        playSound(900, .35, "triangle");
+        vibrate([60, 50, 60, 50, 120]);
+    } else {
+        playSound(220, .25, "triangle");
+    }
+}
+
+/* =================================
+   RESTART
+================================= */
+
+function restartGame() {
+    startGame(currentMode);
+}
+
+/* =================================
+   ACHIEVEMENT CHECKING
+================================= */
+
+function checkAchievements() {
+    const bestScore = Math.max(
+        ...Object.values(data.records),
+        score
+    );
+
+    const allModesPlayed = Object.keys(modes).every(
+        mode => mode === currentMode || data.records[mode] > 0
+    );
+
+    const state = {
+        hits: data.stats.hits + hits,
+        games: data.stats.games + (gameEnded ? 1 : 0),
+        maxCombo: Math.max(data.stats.maxCombo, maxCombo),
+        bestScore,
+        survivalPlayed:
+            currentMode === "survival" || data.stats.survivalPlayed,
+        timePlayed:
+            currentMode === "time" || data.stats.timePlayed,
+        allModes: allModesPlayed
+    };
+
+    if (currentMode === "survival") {
+        data.stats.survivalPlayed = true;
+    }
+
+    if (currentMode === "time") {
+        data.stats.timePlayed = true;
+    }
+
+    for (const achievement of achievements) {
+        if (data.achievements.includes(achievement.id)) continue;
+
+        if (achievement.test(state)) {
+            data.achievements.push(achievement.id);
+
+            toast("🏆 BAŞARIM AÇILDI: " + achievement.name);
+
+            playSound(1050, .25, "triangle");
+            vibrate([40, 40, 100]);
+        }
+    }
+
+    saveData();
+}
+
+/* =================================
+   ACHIEVEMENTS DISPLAY
+================================= */
+
+function renderAchievements() {
+    const list = $("achievementList");
+
+    list.innerHTML = "";
+
+    const unlocked = data.achievements.length;
+
+    const heading = document.createElement("div");
+    heading.className = "content-panel";
+    heading.innerHTML =
+        "<h3>İLERLEME</h3><div style='font-size:25px;color:#ff7777;font-weight:bold'>" +
+        unlocked + " / " + achievements.length +
+        "</div>";
+
+    list.appendChild(heading);
+
+    achievements.forEach(item => {
+        const isUnlocked = data.achievements.includes(item.id);
+
+        const element = document.createElement("div");
+
+        element.className =
+            "achievement" + (isUnlocked ? "" : " locked");
+
+        element.innerHTML = `
+            <div class="achievement-icon">${item.icon}</div>
+            <div class="achievement-info">
+                <strong>${item.name}</strong>
+                <p>${item.description}</p>
+            </div>
+            <div class="achievement-status">
+                ${isUnlocked ? "AÇILDI" : "KİLİTLİ"}
+            </div>
+        `;
+
+        list.appendChild(element);
+    });
+}
+
+/* =================================
+   STATISTICS DISPLAY
+================================= */
+
+function renderStats() {
+    const s = data.stats;
+    const r = data.records;
+
+    $("statGames").textContent = s.games;
+    $("statHits").textContent = s.hits;
+    $("statMisses").textContent = s.misses;
+    $("statScore").textContent = s.totalScore;
+    $("statCombo").textContent = s.maxCombo;
+
+    const minutes = Math.floor(s.playSeconds / 60);
+
+    $("statTime").textContent = minutes + " dk";
+
+    $("bestClassic").textContent = r.classic;
+    $("bestSurvival").textContent = r.survival;
+    $("bestTime").textContent = r.time;
+    $("bestZen").textContent = r.zen;
+}
+
+/* =================================
+   RESET DATA
+================================= */
+
+function resetStatsConfirm() {
+    const confirmed = confirm(
+        "Tüm rekorların, istatistiklerin ve başarımların silinsin mi?"
+    );
+
+    if (!confirmed) return;
+
+    data.stats = {...defaultData.stats};
+    data.records = {...defaultData.records};
+    data.achievements = [];
+
+    delete data.stats.survivalPlayed;
+    delete data.stats.timePlayed;
+
+    saveData();
+
+    toast("Veriler sıfırlandı!");
+}
+
+/* =================================
+   INPUT AND RESIZE
+================================= */
+
+target.addEventListener("pointerdown", hitTarget);
+
+window.addEventListener("resize", () => {
+    if (active && !paused) {
+        const size = getTargetSize();
+        const half = size / 2;
+
+        const x = Math.min(
+            Math.max(half, parseFloat(target.style.left) || half),
+            board.clientWidth - half
+        );
+
+        const y = Math.min(
+            Math.max(half, parseFloat(target.style.top) || half),
+            board.clientHeight - half
+        );
+
+        target.style.left = x + "px";
+        target.style.top = y + "px";
+    }
+});
+
+/* =================================
+   INITIALIZATION
+================================= */
+
+renderSettings();
+renderStats();
+renderAchievements();
+
+</script>
+
+</body>
+</html>
