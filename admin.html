@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100707">
+  <meta name="description" content="Target Rush Control Center — oyun ve ziyaretçi analiz paneli.">
+  <title>Control Center — Target Rush</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0708;--panel:#171011;--panel2:#201415;--line:#382123;--red:#f04444;--red2:#ff6868;--muted:#a98f91;--text:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#451515 0,#160b0c 42%,var(--bg) 75%);color:var(--text);font:15px/1.5 Arial,Helvetica,sans-serif;min-height:100vh}
+    button{font:inherit}
+    .shell{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:28px 0 42px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:13px}
+    .logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#ff6262,#8c1717);display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 8px 28px #d22a2a35}
+    h1{font-size:19px;letter-spacing:.11em;margin:0}
+    .sub{color:var(--muted);font-size:12px;margin-top:3px}
+    .header-right{display:flex;align-items:center;gap:10px}
+    .status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:#f0caca;font-size:12px;background:#160d0e}
+    .dot{width:8px;height:8px;border-radius:50%;background:#e5a33d;box-shadow:0 0 10px #e5a33d88}
+    .back{color:#ffdada;text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:12px}
+    .back:hover{border-color:var(--red);background:#2a1113}
+    .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:8px 0 22px}
+    .eyebrow{color:var(--red2);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    h2{font-size:clamp(25px,4vw,34px);margin:5px 0 3px}
+    .hero p{color:var(--muted);margin:0;font-size:13px}
+    .refresh{border:1px solid #743034;background:#2a1113;color:#fff;padding:10px 14px;border-radius:10px;cursor:pointer}
+    .refresh:hover{background:#421719;border-color:var(--red)}
+    .notice{border:1px solid #68451f;background:#21180f;color:#e9d1ae;padding:13px 15px;border-radius:12px;margin-bottom:20px;font-size:13px}
+    .notice strong{color:#ffe1b4}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .card{background:linear-gradient(150deg,#1d1214,#130d0e);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}
+    .metric-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;gap:8px}
+    .metric-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#3a171a;color:#ff7777;font-size:16px}
+    .value{font-size:30px;font-weight:800;letter-spacing:-.04em;margin:12px 0 2px}
+    .hint{font-size:11px;color:#8e7779}
+    .section-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-top:14px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    h3{font-size:14px;margin:0}
+    .small{font-size:11px;color:var(--muted)}
+    .chart{height:210px;border:1px dashed #4b2a2d;border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#987e80;background:repeating-linear-gradient(0deg,transparent,transparent 41px,#ffffff06 42px),repeating-linear-gradient(90deg,transparent,transparent 69px,#ffffff05 70px)}
+    .chart strong{display:block;color:#d9bfc1;margin-bottom:5px}
+    .rows{display:grid;gap:10px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:10px;background:#1b1113;border:1px solid #301d20;font-size:12px}
+    .row-label{display:flex;align-items:center;gap:9px}
+    .mini-dot{width:7px;height:7px;border-radius:50%;background:#d99b42}
+    .tag{font-size:10px;padding:4px 7px;border-radius:99px;background:#302014;color:#e8c18d;border:1px solid #634522}
+    .wide{margin-top:14px}
+    .empty{padding:18px;border:1px dashed #4b2a2d;border-radius:11px;color:#9e8587;text-align:center;font-size:12px}
+    footer{margin-top:22px;color:#765f61;font-size:11px;text-align:center}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-grid{grid-template-columns:1fr}}
+    @media(max-width:520px){.shell{width:min(100% - 22px,1180px);padding-top:17px}header{align-items:flex-start}.header-right{flex-direction:column;align-items:flex-end}.hero{align-items:flex-start;flex-direction:column}.grid{gap:9px}.card{padding:13px}.value{font-size:25px}.status{font-size:10px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand">
+        <div class="logo">T</div>
+        <div><h1>TARGET RUSH</h1><div class="sub">CONTROL CENTER · 3.0 RED EDITION</div></div>
+      </div>
+      <div class="header-right">
+        <span class="status"><i class="dot"></i> Veri kaynağı bağlanmadı</span>
+        <a class="back" href="index.html">← Siteye dön</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div><div class="eyebrow">Yönetim paneli</div><h2>Genel Bakış</h2><p>Target Rush ziyaretçilerini ve oyun etkinliğini buradan takip et.</p></div>
+      <button class="refresh" id="refreshBtn" type="button">↻ Sayfayı yenile</button>
+    </section>
+
+    <div class="notice"><strong>Kurulum bekleniyor:</strong> Bu panelin tasarımı hazır. Gerçek online kişi ve ziyaretçi verilerini göstermek için ortak bir veri servisi bağlanmalı. Şimdilik gerçekmiş gibi sayı gösterilmez.</div>
+
+    <section class="grid" aria-label="Genel istatistikler">
+      <article class="card"><div class="metric-top"><span>Şu an çevrimiçi</span><span class="metric-icon">●</span></div><div class="value">—</div><div class="hint">Canlı bağlantı bekleniyor</div></article>
+      <article class="card"><div class="metric-top"><span>Toplam ziyaretçi</span><span class="metric-icon">♙</span></div><div class="value">—</div><div class="hint">Henüz veri alınmadı</div></article>
+      <article class="card"><div class="metric-top"><span>Bugünkü ziyaretler</span><span class="metric-icon">▦</span></div><div class="value">—</div><div class="hint">Henüz veri alınmadı</div></article>
+      <article class="card"><div class="metric-top"><span>Oyun oturumları</span><span class="metric-icon">▶</span></div><div class="value">—</div><div class="hint">Henüz veri alınmadı</div></article>
+    </section>
+
+    <section class="section-grid">
+      <article class="card">
+        <div class="section-title"><h3>Ziyaretçi analizi</h3><span class="small">Son 7 gün</span></div>
+        <div class="chart"><div><strong>Grafik için veri bekleniyor</strong>Veri servisi bağlandığında günlük ziyaretler burada görüntülenecek.</div></div>
+      </article>
+      <article class="card">
+        <div class="section-title"><h3>Sayfa etkinliği</h3><span class="small">Anlık durum</span></div>
+        <div class="rows">
+          <div class="row"><span class="row-label"><i class="mini-dot"></i> Ana sayfa · index.html</span><span class="tag">Beklemede</span></div>
+          <div class="row"><span class="row-label"><i class="mini-dot"></i> Oyun · game.html</span><span class="tag">Beklemede</span></div>
+          <div class="row"><span class="row-label"><i class="mini-dot"></i> Yönetim · admin.html</span><span class="tag">Bu panel</span></div>
+        </div>
+        <div class="empty" style="margin-top:12px">Sayfa bazlı çevrimiçi sayıları henüz bağlı değil.</div>
+      </article>
+    </section>
+
+    <section class="card wide">
+      <div class="section-title"><h3>Veri kaynakları</h3><span class="small">Yedekli bağlantı planı</span></div>
+      <div class="rows">
+        <div class="row"><span class="row-label"><i class="mini-dot"></i> Birincil analiz servisi</span><span class="tag">Henüz bağlanmadı</span></div>
+        <div class="row"><span class="row-label"><i class="mini-dot"></i> Yedek sayaç servisi</span><span class="tag">Henüz bağlanmadı</span></div>
+      </div>
+      <p class="small" style="margin:12px 0 0">Not: GitHub Pages HTML dosyalarını yayınlar; ziyaretçilerin ortak canlı durumunu saklamak için ayrıca güvenli bir veri servisi gerekir. Gizli API anahtarları bu dosyaya yazılmamalıdır.</p>
+    </section>
+
+    <footer>Target Rush Control Center · Bu sayfa henüz gerçek analiz verisi toplamıyor.</footer>
+  </main>
+  <script>
+    document.getElementById('refreshBtn').addEventListener('click', function () {
+      window.location.reload();
+    });
+  </script>
+</body>
+</html>
