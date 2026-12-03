@@ -62,7 +62,7 @@
         <div><h1>TARGET RUSH</h1><div class="sub">CONTROL CENTER · 3.0 RED EDITION</div></div>
       </div>
       <div class="header-right">
-        <span class="status"><i class="dot"></i> Veri kaynağı bağlanmadı</span>
+        <span class="status"><i class="dot"></i> Sayaçlar yapılandırıldı</span>
         <a class="back" href="index.html">← Siteye dön</a>
       </div>
     </header>
@@ -72,7 +72,7 @@
       <button class="refresh" id="refreshBtn" type="button">↻ Sayfayı yenile</button>
     </section>
 
-    <div class="notice"><strong>Bağlantı:</strong> Canlı ziyaret ve çevrimiçi sayaçları CounterAPI.com üzerinden okunuyor. Sayaçlar son 5 dakikadaki etkin ziyaretçileri yaklaşık olarak gösterir; sekme kapatılınca sayı pencere süresi doldukça azalır.</div>
+    <div class="notice"><strong>Veri kaynakları:</strong> Canlı sayaçlar CounterAPI.com üzerinden yaklaşık olarak hesaplanır. Counter.dev takip kodu ana sayfa ve oyun sayfasına eklendi; ayrıntılı ziyaretçi analizleri Counter.dev hesabında görüntülenir. Counter.dev tek başına anlık çevrimiçi kişi sayısı sağlamaz.</div>
 
     <section class="grid" aria-label="Genel istatistikler">
       <article class="card"><div class="metric-top"><span>Şu an çevrimiçi</span><span class="metric-icon">●</span></div><div class="value" id="onlineValue">…</div><div class="hint">Son 5 dakikada etkin ziyaretçiler</div></article>
@@ -83,7 +83,7 @@
 
     <section class="section-grid">
       <article class="card">
-        <div class="section-title"><h3>Ziyaretçi analizi</h3><span class="small">Son 7 gün</span></div>
+        <div class="section-title"><h3>Haftalık görüntülenme</h3><span class="small">20 saniyede bir yenilenir</span></div>
         <div class="chart"><div><strong id="weekValue">Veriler yükleniyor…</strong><span id="weekHint">Son 7 günlük toplam görüntülenme</span></div></div>
       </article>
       <article class="card">
@@ -93,7 +93,7 @@
           <div class="row"><span class="row-label"><i class="mini-dot"></i> Oyun · game.html</span><span class="tag" id="gameOnline">…</span></div>
           <div class="row"><span class="row-label"><i class="mini-dot"></i> Yönetim · admin.html</span><span class="tag">Bu panel</span></div>
         </div>
-        <div class="empty" style="margin-top:12px">Sayılar yaklaşık canlı durumdur ve 30 saniyede bir yenilenir.</div>
+        <div class="empty" style="margin-top:12px">Canlı sayaçlar 10 saniyede, haftalık veri 20 saniyede yenilenir. Günlük veri otomatik yenilenmez.</div>
       </article>
     </section>
 
@@ -101,12 +101,12 @@
       <div class="section-title"><h3>Veri kaynakları</h3><span class="small">Yedekli bağlantı planı</span></div>
       <div class="rows">
         <div class="row"><span class="row-label"><i class="mini-dot"></i> CounterAPI.com</span><span class="tag" id="primaryStatus">Bağlanıyor…</span></div>
-        <div class="row"><span class="row-label"><i class="mini-dot"></i> Counter.dev</span><span class="tag">Henüz yapılandırılmadı</span></div>
+        <div class="row"><span class="row-label"><i class="mini-dot"></i> Counter.dev</span><span class="tag">Takip kodu kurulu</span></div>
       </div>
-      <p class="small" style="margin:12px 0 0">CounterAPI.com herkese açık sayaç uç noktaları kullanır; gizli anahtar gerektirmez. Counter.dev ayrı bir hesap ve kişiye özel izleme kodu gerektirdiği için henüz yedek olarak eklenmedi.</p>
+      <p class="small" style="margin:12px 0 0">CounterAPI.com yaklaşık canlı sayaçlar içindir. Counter.dev ziyaretçi analizi için ana sayfada ve oyun sayfasında çalışır; ayrıntılı raporlar Counter.dev kontrol panelindedir.</p>
     </section>
 
-    <footer>Target Rush Control Center · Sayaç sağlayıcısı: CounterAPI.com</footer>
+    <footer>Target Rush Control Center · Canlı sayaç: CounterAPI.com · Analiz: Counter.dev</footer>
   </main>
   <script>
     (function () {
@@ -128,38 +128,63 @@
         var el = document.getElementById(id);
         if (el) el.textContent = Math.round(value).toLocaleString("tr-TR");
       }
-      function loadStats() {
+      function setStatus(message, online) {
+        document.getElementById("primaryStatus").textContent = message;
+        document.querySelector(".status").innerHTML = online
+          ? '<i class="dot" style="background:#46c878;box-shadow:0 0 10px #46c87888"></i> Canlı sayaç bağlantısı aktif'
+          : '<i class="dot"></i> Canlı sayaç verisi alınamadı';
+      }
+      function loadLiveStats() {
         return Promise.all([
           getCount("active", "presence", { timeline: "5m", unique: "true" }),
           getCount("view", "site-total", {}),
-          getCount("view", "site-total", { timeline: "24h" }),
           getCount("view", "game", {}),
-          getCount("view", "site-total", { timeline: "7d" }),
           getCount("active-home", "presence", { timeline: "5m", unique: "true" }),
           getCount("active-game", "presence", { timeline: "5m", unique: "true" })
         ]).then(function (v) {
           show("onlineValue", v[0]);
           show("totalValue", v[1]);
-          show("todayValue", v[2]);
-          show("gameValue", v[3]);
-          show("weekValue", v[4].toLocaleString("tr-TR") + " ziyaret");
-          show("homeOnline", v[5] + " çevrimiçi");
-          show("gameOnline", v[6] + " çevrimiçi");
-          document.getElementById("primaryStatus").textContent = "Bağlı";
-          document.querySelector(".status").innerHTML = '<i class="dot" style="background:#46c878;box-shadow:0 0 10px #46c87888"></i> CounterAPI bağlantısı aktif';
+          show("gameValue", v[2]);
+          show("homeOnline", v[3]);
+          show("gameOnline", v[4]);
+          setStatus("Bağlı", true);
         }).catch(function () {
-          document.getElementById("primaryStatus").textContent = "Bağlantı hatası";
-          document.querySelector(".status").innerHTML = '<i class="dot"></i> Veri alınamadı';
-          ["onlineValue","totalValue","todayValue","gameValue","weekValue","homeOnline","gameOnline"].forEach(function (id) {
+          setStatus("Bağlantı hatası", false);
+          ["onlineValue","totalValue","gameValue","homeOnline","gameOnline"].forEach(function (id) {
             var el = document.getElementById(id);
             if (el) el.textContent = "—";
           });
         });
       }
-      document.getElementById("refreshBtn").addEventListener("click", loadStats);
-      loadStats();
-      window.setInterval(loadStats, 30000);
+      function loadWeeklyStats() {
+        return getCount("view", "site-total", { timeline: "7d" }).then(function (value) {
+          show("weekValue", value);
+          document.getElementById("weekHint").textContent = "Son 7 günlük toplam sayfa görüntülenmesi";
+        }).catch(function () {
+          document.getElementById("weekValue").textContent = "Veri alınamadı";
+        });
+      }
+      function loadDailyStats() {
+        return getCount("view", "site-total", { timeline: "24h" }).then(function (value) {
+          show("todayValue", value);
+          document.querySelector("#todayValue").parentNode.querySelector(".hint").textContent = "Son 24 saat · otomatik yenileme kapalı";
+        }).catch(function () {
+          document.getElementById("todayValue").textContent = "—";
+        });
+      }
+      function manualRefresh() {
+        loadLiveStats();
+        loadWeeklyStats();
+        loadDailyStats();
+      }
+      document.getElementById("refreshBtn").addEventListener("click", manualRefresh);
+      loadLiveStats();
+      loadWeeklyStats();
+      loadDailyStats();
+      window.setInterval(loadLiveStats, 10000);
+      window.setInterval(loadWeeklyStats, 20000);
     })();
   </script>
+
 </body>
 </html>
