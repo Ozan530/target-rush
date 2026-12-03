@@ -1870,5 +1870,34 @@ renderAchievements();
 
 </script>
 
+
+<!-- Target Rush anonymous visit + live-presence tracking (CounterAPI.com) -->
+<script>
+(function () {
+  "use strict";
+  var API = "https://counterapi.com/api/target-rush-ozangameryt";
+  var PAGE = "game";
+  function send(action, key, params) {
+    var url = API + "/" + encodeURIComponent(action) + "/" + encodeURIComponent(key);
+    var query = new URLSearchParams(params || {}).toString();
+    if (query) url += "?" + query;
+    fetch(url, { method: "GET", mode: "cors", cache: "no-store", keepalive: true })
+      .catch(function () {});
+  }
+  // Count page views once per page load.
+  send("view", "site-total");
+  send("view", PAGE);
+  // A short heartbeat keeps visible visitors in the rolling 5-minute online window.
+  function heartbeat() {
+    if (document.visibilityState !== "visible") return;
+    send("active", "presence", { unique: "true" });
+    send("active-" + PAGE, "presence", { unique: "true" });
+  }
+  heartbeat();
+  window.setInterval(heartbeat, 90000);
+  document.addEventListener("visibilitychange", heartbeat);
+})();
+</script>
+
 </body>
 </html>
