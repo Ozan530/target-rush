@@ -72,46 +72,94 @@
       <button class="refresh" id="refreshBtn" type="button">↻ Sayfayı yenile</button>
     </section>
 
-    <div class="notice"><strong>Kurulum bekleniyor:</strong> Bu panelin tasarımı hazır. Gerçek online kişi ve ziyaretçi verilerini göstermek için ortak bir veri servisi bağlanmalı. Şimdilik gerçekmiş gibi sayı gösterilmez.</div>
+    <div class="notice"><strong>Bağlantı:</strong> Canlı ziyaret ve çevrimiçi sayaçları CounterAPI.com üzerinden okunuyor. Sayaçlar son 5 dakikadaki etkin ziyaretçileri yaklaşık olarak gösterir; sekme kapatılınca sayı pencere süresi doldukça azalır.</div>
 
     <section class="grid" aria-label="Genel istatistikler">
-      <article class="card"><div class="metric-top"><span>Şu an çevrimiçi</span><span class="metric-icon">●</span></div><div class="value">—</div><div class="hint">Canlı bağlantı bekleniyor</div></article>
-      <article class="card"><div class="metric-top"><span>Toplam ziyaretçi</span><span class="metric-icon">♙</span></div><div class="value">—</div><div class="hint">Henüz veri alınmadı</div></article>
-      <article class="card"><div class="metric-top"><span>Bugünkü ziyaretler</span><span class="metric-icon">▦</span></div><div class="value">—</div><div class="hint">Henüz veri alınmadı</div></article>
-      <article class="card"><div class="metric-top"><span>Oyun oturumları</span><span class="metric-icon">▶</span></div><div class="value">—</div><div class="hint">Henüz veri alınmadı</div></article>
+      <article class="card"><div class="metric-top"><span>Şu an çevrimiçi</span><span class="metric-icon">●</span></div><div class="value" id="onlineValue">…</div><div class="hint">Son 5 dakikada etkin ziyaretçiler</div></article>
+      <article class="card"><div class="metric-top"><span>Toplam ziyaretçi</span><span class="metric-icon">♙</span></div><div class="value" id="totalValue">…</div><div class="hint">Tüm sayfaların toplam görüntülenmesi</div></article>
+      <article class="card"><div class="metric-top"><span>Bugünkü ziyaretler</span><span class="metric-icon">▦</span></div><div class="value" id="todayValue">…</div><div class="hint">Son 24 saat</div></article>
+      <article class="card"><div class="metric-top"><span>Oyun oturumları</span><span class="metric-icon">▶</span></div><div class="value" id="gameValue">…</div><div class="hint">game.html görüntülenmeleri</div></article>
     </section>
 
     <section class="section-grid">
       <article class="card">
         <div class="section-title"><h3>Ziyaretçi analizi</h3><span class="small">Son 7 gün</span></div>
-        <div class="chart"><div><strong>Grafik için veri bekleniyor</strong>Veri servisi bağlandığında günlük ziyaretler burada görüntülenecek.</div></div>
+        <div class="chart"><div><strong id="weekValue">Veriler yükleniyor…</strong><span id="weekHint">Son 7 günlük toplam görüntülenme</span></div></div>
       </article>
       <article class="card">
         <div class="section-title"><h3>Sayfa etkinliği</h3><span class="small">Anlık durum</span></div>
         <div class="rows">
-          <div class="row"><span class="row-label"><i class="mini-dot"></i> Ana sayfa · index.html</span><span class="tag">Beklemede</span></div>
-          <div class="row"><span class="row-label"><i class="mini-dot"></i> Oyun · game.html</span><span class="tag">Beklemede</span></div>
+          <div class="row"><span class="row-label"><i class="mini-dot"></i> Ana sayfa · index.html</span><span class="tag" id="homeOnline">…</span></div>
+          <div class="row"><span class="row-label"><i class="mini-dot"></i> Oyun · game.html</span><span class="tag" id="gameOnline">…</span></div>
           <div class="row"><span class="row-label"><i class="mini-dot"></i> Yönetim · admin.html</span><span class="tag">Bu panel</span></div>
         </div>
-        <div class="empty" style="margin-top:12px">Sayfa bazlı çevrimiçi sayıları henüz bağlı değil.</div>
+        <div class="empty" style="margin-top:12px">Sayılar yaklaşık canlı durumdur ve 30 saniyede bir yenilenir.</div>
       </article>
     </section>
 
     <section class="card wide">
       <div class="section-title"><h3>Veri kaynakları</h3><span class="small">Yedekli bağlantı planı</span></div>
       <div class="rows">
-        <div class="row"><span class="row-label"><i class="mini-dot"></i> Birincil analiz servisi</span><span class="tag">Henüz bağlanmadı</span></div>
-        <div class="row"><span class="row-label"><i class="mini-dot"></i> Yedek sayaç servisi</span><span class="tag">Henüz bağlanmadı</span></div>
+        <div class="row"><span class="row-label"><i class="mini-dot"></i> CounterAPI.com</span><span class="tag" id="primaryStatus">Bağlanıyor…</span></div>
+        <div class="row"><span class="row-label"><i class="mini-dot"></i> Counter.dev</span><span class="tag">Henüz yapılandırılmadı</span></div>
       </div>
-      <p class="small" style="margin:12px 0 0">Not: GitHub Pages HTML dosyalarını yayınlar; ziyaretçilerin ortak canlı durumunu saklamak için ayrıca güvenli bir veri servisi gerekir. Gizli API anahtarları bu dosyaya yazılmamalıdır.</p>
+      <p class="small" style="margin:12px 0 0">CounterAPI.com herkese açık sayaç uç noktaları kullanır; gizli anahtar gerektirmez. Counter.dev ayrı bir hesap ve kişiye özel izleme kodu gerektirdiği için henüz yedek olarak eklenmedi.</p>
     </section>
 
-    <footer>Target Rush Control Center · Bu sayfa henüz gerçek analiz verisi toplamıyor.</footer>
+    <footer>Target Rush Control Center · Sayaç sağlayıcısı: CounterAPI.com</footer>
   </main>
   <script>
-    document.getElementById('refreshBtn').addEventListener('click', function () {
-      window.location.reload();
-    });
+    (function () {
+      "use strict";
+      var API = "https://counterapi.com/api/target-rush-ozangameryt";
+      function getCount(action, key, extra) {
+        var params = Object.assign({ readOnly: "true" }, extra || {});
+        var url = API + "/" + encodeURIComponent(action) + "/" + encodeURIComponent(key) + "?" + new URLSearchParams(params).toString();
+        return fetch(url, { cache: "no-store" }).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        }).then(function (data) {
+          var n = Number(data.value);
+          if (!Number.isFinite(n)) throw new Error("Invalid counter response");
+          return n;
+        });
+      }
+      function show(id, value) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = Math.round(value).toLocaleString("tr-TR");
+      }
+      function loadStats() {
+        return Promise.all([
+          getCount("active", "presence", { timeline: "5m", unique: "true" }),
+          getCount("view", "site-total", {}),
+          getCount("view", "site-total", { timeline: "24h" }),
+          getCount("view", "game", {}),
+          getCount("view", "site-total", { timeline: "7d" }),
+          getCount("active-home", "presence", { timeline: "5m", unique: "true" }),
+          getCount("active-game", "presence", { timeline: "5m", unique: "true" })
+        ]).then(function (v) {
+          show("onlineValue", v[0]);
+          show("totalValue", v[1]);
+          show("todayValue", v[2]);
+          show("gameValue", v[3]);
+          show("weekValue", v[4].toLocaleString("tr-TR") + " ziyaret");
+          show("homeOnline", v[5] + " çevrimiçi");
+          show("gameOnline", v[6] + " çevrimiçi");
+          document.getElementById("primaryStatus").textContent = "Bağlı";
+          document.querySelector(".status").innerHTML = '<i class="dot" style="background:#46c878;box-shadow:0 0 10px #46c87888"></i> CounterAPI bağlantısı aktif';
+        }).catch(function () {
+          document.getElementById("primaryStatus").textContent = "Bağlantı hatası";
+          document.querySelector(".status").innerHTML = '<i class="dot"></i> Veri alınamadı';
+          ["onlineValue","totalValue","todayValue","gameValue","weekValue","homeOnline","gameOnline"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = "—";
+          });
+        });
+      }
+      document.getElementById("refreshBtn").addEventListener("click", loadStats);
+      loadStats();
+      window.setInterval(loadStats, 30000);
+    })();
   </script>
 </body>
 </html>
